@@ -2,9 +2,9 @@
 
 **Projeto 1 · Sistemas de Informação · CESAR School · 2026.2**
 
-Projeto individual de um sistema que permite a estudantes universitários registrar e consultar a utilização de ferramentas de inteligência artificial em atividades acadêmicas. O objetivo é apoiar a organização pessoal, a transparência sobre a contribuição da IA e a reflexão sobre o aprendizado.
+Projeto individual de um sistema que permite a estudantes universitários registrar e consultar a utilização de ferramentas de inteligência artificial em atividades acadêmicas. O objetivo é apoiar a organização pessoal, a transparência sobre a contribuição da IA e a reflexão sobre o aprendizado. Após o feedback do Gem da disciplina, a proposta incorpora a geração de uma declaração textual editável a partir de um registro.
 
-> **Escopo do MVP:** um CRUD de uma única entidade, com validação de dados e persistência em SQLite. Não é um detector de IA, não verifica automaticamente a autenticidade dos relatos e não substitui as regras da instituição ou da disciplina.
+> **Escopo do MVP:** um CRUD de uma única entidade, com validação de dados e persistência em SQLite, acrescido de uma declaração textual baseada nos dados cadastrados. Não é um detector de IA, não verifica automaticamente a autenticidade dos relatos e não substitui as regras da instituição ou da disciplina.
 
 ## Como executar
 
@@ -93,26 +93,42 @@ Pontuação estimada de 1 a 5. Impacto: 1 a 3 menor, 4 a 5 maior. Esforço: 1 a 
 
 **Decisão:** o LogIA possui baixo esforço de implementação, pois exige apenas registros estruturados em uma tabela, e atende diretamente à necessidade de documentar o uso acadêmico de IA. A verificação de fontes demanda tratamento de evidências e estados; a biblioteca de prompts é útil para reaproveitamento, mas atende menos diretamente à transparência.
 
-## 5. Don't Build This — validação da ideia
+## 5. Don't Build This — validação e refinamento
 
-**Status: pendente de validação na ferramenta oficial.** A disciplina disponibiliza um Gem substituto do Don't Build This. A nota, o feedback e o print ainda devem ser inseridos após a execução real.
+A proposta foi submetida três vezes ao [Gem oficial da disciplina](https://gemini.google.com/gem/1RfojeGupH6d6o8dzS2PL7dLL_acArvbH?usp=sharing), indicado na Semana 7 como substituto do Don't Build This. As avaliações ocorreram em 21 de dezembro de 2026. As respectivas evidências são as capturas originais da ferramenta.
 
-[Ferramenta oficial indicada na Semana 7](https://gemini.google.com/gem/1RfojeGupH6d6o8dzS2PL7dLL_acArvbH?usp=sharing).
+### Evolução da proposta
 
-**Proposta a submeter:**
+| Iteração | Nota | Feedback principal | Decisão |
+|---|---:|---|---|
+| 1 — Diário acadêmico inicial | 24/100 | O registro manual pode gerar atrito e baixo valor imediato. A avaliação também considerou eixos e hardware do projeto coletivo, diferentes do enunciado da prova final. | Esclarecer o escopo individual e acrescentar uma saída útil, sem integrar serviços externos. |
+| 2 — Diário + declaração textual | **72/100** | A proposta ficou mais útil e adequada à prova final. A aceitação ainda depende da disciplina; declarações excessivamente genéricas e formatação mecânica são riscos. | **Proposta selecionada:** gerar uma declaração editável a partir de um registro e orientar o preenchimento de sua contribuição real. |
+| 3 — Tentativa de expansão | 58/100 | Foram avaliados dois formatos de saída, nível de intervenção e maior detalhamento. A ferramenta apontou limitações dos templates e da adesão manual, sem melhora na avaliação. | Não ampliar o MVP: manter a alternativa da segunda iteração, mais simples e com melhor nota. |
 
-> LogIA é um diário acadêmico individual para estudantes universitários identificarem e documentarem como utilizam IA em suas atividades. Cada registro guarda data, disciplina, atividade, ferramenta, finalidade, descrição e reflexão sobre o aprendizado. Hoje, históricos podem ficar fragmentados em chats e anotações, dificultando declarar o uso de IA. O MVP será um CRUD local com Python, Flask e SQLite, sem contas nem integração com serviços externos. O diferencial é a estrutura uniforme, foco na transparência acadêmica e baixo esforço de registro. Avalie a desejabilidade, viabilidade e riscos do MVP.
+**Evidências da validação:**
 
-**Pré-análise de riscos (não é resultado do Gem):**
+- [Avaliação 1 — 24/100](docs/validacao/01_avaliacao_24.webp)
+- [Avaliação 2 — 72/100](docs/validacao/02_avaliacao_72.webp)
+- [Avaliação 3 — 58/100](docs/validacao/03_avaliacao_58.webp)
 
-| Risco | Mitigação prevista |
+### Análise crítica e mitigação
+
+| Risco identificado | Mitigação no MVP |
 |---|---|
-| O usuário pode deixar de registrar suas atividades por falta de tempo. | Formulário curto com campos objetivos e reflexão opcional. |
-| Um relato manual não comprova a autoria ou a veracidade do conteúdo. | Posicionar o LogIA como diário de organização, não como mecanismo de auditoria. |
-| O estudante pode inserir informações privadas ou regras específicas podem limitar o uso de IA. | Armazenamento local e orientação para não registrar dados sensíveis ou contrariar as regras da disciplina. |
-| A validação de mercado não foi realizada. | Manter o escopo como protótipo individual e avaliar a aceitação com estudantes em uma etapa futura. |
+| Preenchimento manual pode ser burocrático. | Registro por atividade, não por conversa; data preenchida automaticamente e finalidade selecionável. |
+| O diário não oferece benefício imediato. | A declaração textual é gerada diretamente a partir de um registro salvo. |
+| Declarações podem ser vagas ou mecânicas. | A descrição solicita a contribuição concreta da IA e o que foi revisado ou descartado; o texto gerado é editável e deve ser revisado pelo estudante. |
+| O relato é autodeclaratório e não comprova autoria. | O sistema é uma ferramenta pessoal de organização e transparência, não de fiscalização. |
+| O valor depende das regras da disciplina. | O público prioritário é composto por estudantes que precisam documentar o uso de IA. A interface orienta a conferir as regras antes da entrega. |
+| Informações acadêmicas podem ser sensíveis. | Dados armazenados localmente, sem envio a terceiros; não registrar informações privadas ou sensíveis. |
 
-**Preencher após a validação oficial:** nota obtida, evidência (print), risco destacado pelo avaliador, ajuste baseado no feedback e versão final da proposta.
+### Decisão final
+
+A meta de superar 80 pontos do material da Semana 7 não foi alcançada. A nota máxima efetivamente obtida foi 72/100; o último teste, de 58/100, não foi ocultado. O refinamento da segunda iteração foi selecionado porque agrega valor concreto com baixa complexidade, respeita o prazo e preserva o requisito da prova de um CRUD com uma única entidade.
+
+**Versão final do LogIA:** diário acadêmico local para registrar a utilização da IA por atividade e gerar uma declaração textual editável com base no registro. Não há geração por outro modelo de IA: o texto é montado pelo próprio Python a partir de um template. Não há sincronização, auditoria automática, exportação em tabela nem classificação de nível de intervenção.
+
+A avaliação do Gem é uma crítica automatizada da proposta; não substitui a validação com usuários reais. A implementação seguiu apenas os ajustes compatíveis com o MVP.
 
 ## 6. Canvas de Modelagem Prática e esboço das telas
 
@@ -120,7 +136,7 @@ Pontuação estimada de 1 a 5. Impacto: 1 a 3 menor, 4 a 5 maior. Esforço: 1 a 
 
 - **Usuário:** estudante universitário.
 - **Necessidade:** organizar informações sobre o uso de IA e refletir sobre o aprendizado.
-- **Solução:** um diário local acessível pelo navegador.
+- **Solução:** um diário local acessível pelo navegador, com geração de declaração textual por registro.
 - **Entidade principal:** Registro.
 - **Tecnologias:** Python, Flask, HTML, CSS e SQLite.
 
@@ -147,6 +163,7 @@ Pontuação estimada de 1 a 5. Impacto: 1 a 3 menor, 4 a 5 maior. Esforço: 1 a 
 | RF04 | Essencial | Excluir registro | O registro selecionado é removido após confirmação. |
 | RF05 | Essencial | Validar os dados | Dados obrigatórios vazios, datas inválidas ou finalidade não prevista não são aceitos. |
 | RF06 | Desejável | Registrar uma reflexão | O estudante pode informar o que aprendeu ou revisou sem tornar esse campo obrigatório. |
+| RF07 | Desejável — implementado após validação | Gerar declaração textual | Ao abrir um registro, o estudante recebe um texto montado com seus dados, pode editá-lo e copiá-lo sem alterar a tabela SQLite. |
 
 ### Requisitos não funcionais
 
@@ -166,19 +183,27 @@ Os requisitos foram derivados da Desk Research, do recorte do problema e da idea
 | Update | GET/POST /editar/id | UPDATE ... WHERE id = ? |
 | Delete | POST /excluir/id | DELETE ... WHERE id = ? |
 
+A geração de declaração utiliza a rota complementar GET /declaracao/id. Ela consulta o registro e monta um texto; não cria uma nova entidade e não altera o banco.
+
 ### Esboços de baixa fidelidade
 
 O cadastro e a edição compartilham o mesmo formulário. A exclusão requer confirmação antes de remover o registro.
 
 ![Esboços das telas e do fluxo do LogIA](docs/wireframes/fluxo.png)
 
-[Esboço em HTML](docs/wireframes/wireframes.html)
+[Esboço inicial em HTML](docs/wireframes/wireframes.html)
+
+Após a validação, foi acrescentado um botão de declaração na listagem, que abre a tela de revisão:
+
+![Esboço da declaração de uso](docs/wireframes/declaracao.png)
 
 ## 7. Implementação do CRUD
 
 A aplicação possui rotas Flask no arquivo `app.py`, páginas HTML em `templates/` e estilos CSS em `static/`. O banco usa o módulo nativo `sqlite3`.
 
 A função `validar()` é chamada no cadastro e na edição, garantindo que o back-end também valide os dados, mesmo quando a validação HTML é contornada. Consultas são executadas com parâmetros `?` e as operações de escrita são confirmadas com `commit()`.
+
+A rota `declaracao()` consulta o registro pelo ID, formata a data, monta a declaração com os campos existentes e inclui a reflexão apenas quando informada. O botão de copiar usa a API de área de transferência do navegador; o texto editado na prévia não é gravado no banco.
 
 **Limitações:** aplicativo local de usuário único. Não inclui login, sincronização, verificação automática de relatos nem políticas de segurança apropriadas para publicação na internet. Não devem ser registrados dados pessoais sensíveis.
 
@@ -190,7 +215,7 @@ Execute:
 python -m unittest -v
 ```
 
-Os testes utilizam um arquivo SQLite temporário separado dos dados do usuário. A execução automatizada em 21/12/2026, durante a elaboração assistida por IA, apresentou cinco testes aprovados ([saída real dos testes](docs/testes.txt)). Também foram exercitados no navegador o cadastro, a edição, o cancelamento e confirmação de exclusão, a consulta após recarregar e a exibição em tela pequena. O estudante deverá repetir esses testes localmente.
+Os testes utilizam um arquivo SQLite temporário separado dos dados do usuário. A execução automatizada em 21/12/2026, durante a elaboração assistida por IA, apresentou sete testes aprovados ([saída real dos testes](docs/testes.txt)). Também foram exercitados no navegador o cadastro, a edição, o cancelamento e confirmação de exclusão, a consulta após recarregar, a geração e edição da declaração, a cópia da declaração e a exibição em tela pequena. O estudante deverá repetir esses testes localmente.
 
 | Teste | Comportamento esperado |
 |---|---|
@@ -198,6 +223,8 @@ Os testes utilizam um arquivo SQLite temporário separado dos dados do usuário.
 | Campo obrigatório | Rejeita uma atividade vazia. |
 | Data inválida | Rejeita uma data inexistente. |
 | Finalidade inválida | Rejeita uma finalidade fora da lista de opções. |
+| Declaração com reflexão | Monta uma declaração com os dados persistidos e a reflexão. |
+| Declaração sem reflexão | Omite a reflexão quando o campo está vazio. |
 | ID inexistente e método inadequado | Retorna 404 para IDs inexistentes e 405 para exclusão via GET. |
 
 ## 8. Impressões de tela e declaração de uso de IA
@@ -214,12 +241,13 @@ Os prints foram capturados do aplicativo em execução, com registros de demonst
 - [Edição](docs/prints/04_edicao.png)
 - [Exclusão](docs/prints/05_exclusao.png)
 - [Visualização em celular](docs/prints/06_mobile.png)
+- [Declaração gerada e copiada](docs/prints/07_declaracao.png)
 
 ### Declaração de uso de IA
 
 O ChatGPT foi utilizado neste projeto para apoiar a escolha e o refinamento da proposta, pesquisa de fontes secundárias, organização das etapas solicitadas, elaboração inicial do código e da interface, criação dos testes, documentação e preparação do roteiro de apresentação.
 
-**Antes da entrega:** revisar o conteúdo e as fontes, executar e compreender o código, completar a declaração com as contribuições humanas efetivamente realizadas e registrar a validação oficial do Gem. Não declarar testes ou resultados que não foram pessoalmente verificados.
+**Antes da entrega:** revisar o conteúdo e as fontes, executar e compreender o código, completar a declaração com as contribuições humanas efetivamente realizadas e conferir os prints da validação oficial do Gem. Não declarar testes ou resultados que não foram pessoalmente verificados.
 
 ### Vídeo
 

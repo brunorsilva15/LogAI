@@ -1,10 +1,12 @@
 test_campo_obrigatorio (test_app.TesteCRUD.test_campo_obrigatorio) ... ok
 test_crud_e_persistencia (test_app.TesteCRUD.test_crud_e_persistencia) ... ok
 test_data_invalida (test_app.TesteCRUD.test_data_invalida) ... ok
+test_declaracao (test_app.TesteCRUD.test_declaracao) ... ok
+test_declaracao_sem_reflexao (test_app.TesteCRUD.test_declaracao_sem_reflexao) ... ok
 test_finalidade_invalida (test_app.TesteCRUD.test_finalidade_invalida) ... ok
 test_registro_inexistente (test_app.TesteCRUD.test_registro_inexistente) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.076s
+Ran 7 tests in 0.066s
 
 OK

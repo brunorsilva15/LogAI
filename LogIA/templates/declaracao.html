@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Declaração de uso de IA | LogIA{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('listar') }}">← Voltar para os registros</a>
+<section class="form-heading">
+  <h1>Declaração de uso de IA</h1>
+  <p class="muted">{{ registro["atividade"] }} · {{ registro["disciplina"] }}</p>
+</section>
+<section class="entry-form">
+  <div class="field">
+    <label for="declaracao">Texto gerado a partir do registro</label>
+    <textarea class="declaration-text" id="declaracao" rows="9">{{ texto }}</textarea>
+  </div>
+  <p class="declaration-note">Revise o texto, complete o que for necessário e confira as regras da sua disciplina antes de utilizá-lo. As alterações nesta prévia não modificam o registro original.</p>
+  <div class="form-actions">
+    <a class="button secondary" href="{{ url_for('editar', id=registro['id']) }}">Editar registro</a>
+    <button class="button primary" type="button" onclick="copiarDeclaracao()">Copiar declaração</button>
+  </div>
+  <p id="feedback" class="copy-feedback" role="status"></p>
+</section>
+<script>
+  async function copiarDeclaracao() {
+    const campo = document.getElementById("declaracao");
+    const feedback = document.getElementById("feedback");
+    try {
+      await navigator.clipboard.writeText(campo.value);
+      feedback.textContent = "Declaração copiada.";
+    } catch {
+      campo.select();
+      feedback.textContent = "Texto selecionado. Pressione Ctrl+C para copiar.";
+    }
+  }
+</script>
+{% endblock %}

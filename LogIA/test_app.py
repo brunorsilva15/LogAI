@@ -70,8 +70,27 @@ class TesteCRUD(unittest.TestCase):
         resposta = self.cliente.post("/novo", data=self.dados)
         self.assertIn("Selecione uma finalidade válida", resposta.get_data(as_text=True))
 
+    def test_declaracao(self):
+        self.cliente.post("/novo", data=self.dados)
+        resposta = self.cliente.get("/declaracao/1")
+        self.assertEqual(resposta.status_code, 200)
+        texto = resposta.get_data(as_text=True)
+        self.assertIn("21/12/2026", texto)
+        self.assertIn("Projeto final", texto)
+        self.assertIn("ChatGPT", texto)
+        self.assertIn("Reflexão sobre o aprendizado", texto)
+        self.assertIn(self.dados["descricao"], texto)
+
+    def test_declaracao_sem_reflexao(self):
+        self.dados["reflexao"] = ""
+        self.cliente.post("/novo", data=self.dados)
+        resposta = self.cliente.get("/declaracao/1")
+        self.assertEqual(resposta.status_code, 200)
+        self.assertNotIn("Reflexão sobre o aprendizado", resposta.get_data(as_text=True))
+
     def test_registro_inexistente(self):
         self.assertEqual(self.cliente.get("/editar/999").status_code, 404)
+        self.assertEqual(self.cliente.get("/declaracao/999").status_code, 404)
         self.assertEqual(self.cliente.post("/excluir/999").status_code, 404)
         self.assertEqual(self.cliente.get("/excluir/999").status_code, 405)
 

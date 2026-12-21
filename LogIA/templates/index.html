@@ -44,6 +44,7 @@
         {% endif %}
       </div>
       <div class="record-actions">
+        <a class="button secondary" href="{{ url_for('declaracao', id=registro['id']) }}">Declaração</a>
         <a class="button secondary" href="{{ url_for('editar', id=registro['id']) }}">Editar</a>
         <form method="post" action="{{ url_for('excluir', id=registro['id']) }}"
               onsubmit="return confirm('Deseja realmente excluir este registro?');">

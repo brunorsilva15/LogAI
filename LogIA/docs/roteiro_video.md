@@ -37,20 +37,20 @@ Abra `app.py`. Mostre e explique o trecho da função `cadastrar()`:
 - `conexao.commit()`: grava a alteração no arquivo do banco.
 - `redirect(url_for("listar", status="criado"))`: retorna à listagem após salvar e permite exibir a mensagem de sucesso.
 
-Mostre rapidamente que a edição usa UPDATE e a exclusão usa DELETE com o ID. A listagem usa SELECT; assim, as quatro operações estão implementadas.
+Mostre rapidamente que a edição usa UPDATE e a exclusão usa DELETE com o ID. A listagem usa SELECT; assim, as quatro operações estão implementadas. A rota da declaração busca o registro, formata os dados em texto e entrega esse texto a um template HTML; não cria tabela nova nem usa IA.
 
 ## 4:10 – 4:30 | Encerramento e transparência
 
 - Demonstre que o MVP atende ao escopo de uma única entidade.
 - Comente os limites: protótipo local, sem contas, sem auditoria automática.
 - Explique de forma honesta em quais partes utilizou IA e quais partes você revisou, testou ou adaptou pessoalmente.
-- Mostre rapidamente o README e o resultado real da validação oficial.
+- Mostre rapidamente o README e as três avaliações oficiais (24, 72 e 58). Explique a escolha da versão que obteve 72 e a decisão de não ampliar o escopo.
 
 ## Antes de gravar
 
 - [ ] Executar o aplicativo localmente e entender o fluxo de cada rota.
 - [ ] Testar o CRUD sem depender do roteiro.
 - [ ] Conferir a explicação de SQL parametrizado, `commit()` e persistência.
-- [ ] Completar a etapa 5 com a avaliação real.
+- [ ] Conferir os três prints de avaliação na etapa 5.
 - [ ] Ensaiar com cronômetro.
 - [ ] Conferir que o professor tem acesso ao repositório e ao vídeo.

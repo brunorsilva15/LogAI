@@ -127,6 +127,24 @@ def editar(id):
                            titulo="Editar registro", erro=erro)
 
 
+@app.route("/declaracao/<int:id>")
+def declaracao(id):
+    registro = buscar_registro(id)
+    data = date.fromisoformat(registro["data"]).strftime("%d/%m/%Y")
+
+    texto = (
+        f'Em {data}, utilizei a ferramenta de IA {registro["ferramenta"]} '
+        f'na atividade "{registro["atividade"]}", da disciplina '
+        f'{registro["disciplina"]}, para fins de {registro["finalidade"].lower()}. '
+        f'A contribuição registrada da ferramenta foi a seguinte: {registro["descricao"]}'
+    )
+
+    if registro["reflexao"]:
+        texto += f'\n\nReflexão sobre o aprendizado: {registro["reflexao"]}'
+
+    return render_template("declaracao.html", registro=registro, texto=texto)
+
+
 @app.route("/excluir/<int:id>", methods=["POST"])
 def excluir(id):
     buscar_registro(id)

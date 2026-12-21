@@ -48,7 +48,7 @@ p { margin: 0; }
 .record-body p { color: #4e616a; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .record h3, .record-meta { overflow-wrap: anywhere; }
 .reflection { background: #f4f8f5; border-left: 3px solid #9ab8a9; padding: 10px 12px; border-radius: 4px; }
-.record-actions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); padding-top: 16px; }
+.record-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); padding-top: 16px; }
 .empty { text-align: center; background: white; border: 1px dashed #c7d5d2; border-radius: 12px; padding: 55px 20px; }
 .empty-icon { display: grid; place-items: center; margin: 0 auto 12px; width: 44px; height: 44px; border-radius: 12px; background: #e7f3ee; color: var(--accent); font-size: 28px; font-weight: 500; }
 .empty p { color: var(--muted); margin: 10px 0 20px; }
@@ -84,3 +84,7 @@ input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible
   .entry-form { padding: 18px; }
   .form-actions { flex-wrap: wrap; }
 }
+
+.declaration-text { min-height: 230px; line-height: 1.7; }
+.declaration-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+.copy-feedback { color: var(--accent); font-size: 13px; font-weight: 600; margin-top: 10px; min-height: 20px; }
