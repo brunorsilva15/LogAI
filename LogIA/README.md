@@ -249,4 +249,4 @@ O ChatGPT foi utilizado neste projeto para apoiar a escolha e o refinamento da p
 
 ### Vídeo
 
-O vídeo está disponível em [docs/Projeto_final.mp4](docs/roteiro_video.md).
+O vídeo está disponível em [docs/Projeto_final.mp4](docs/Projeto_final.mp4).
