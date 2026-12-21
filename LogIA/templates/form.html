@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} | LogIA{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('listar') }}">← Voltar para os registros</a>
+<section class="form-heading">
+  <p class="eyebrow">MEU DIÁRIO</p>
+  <h1>{{ titulo }}</h1>
+  <p class="muted">Registre o contexto, a finalidade e como a IA contribuiu para sua atividade.</p>
+</section>
+{% if erro %}
+<p class="notice error" role="alert">{{ erro }}</p>
+{% endif %}
+<form class="entry-form" method="post">
+  <p class="form-note">Campos com * são obrigatórios.</p>
+  <div class="form-grid">
+    <div class="field">
+      <label for="data">Data *</label>
+      <input id="data" type="date" name="data" value="{{ registro.get('data', '') }}" required>
+    </div>
+    <div class="field">
+      <label for="disciplina">Disciplina *</label>
+      <input id="disciplina" name="disciplina" value="{{ registro.get('disciplina', '') }}" placeholder="Ex.: Projeto 1" required>
+    </div>
+    <div class="field wide">
+      <label for="atividade">Atividade *</label>
+      <input id="atividade" name="atividade" value="{{ registro.get('atividade', '') }}" placeholder="Ex.: Revisão para a prova" required>
+    </div>
+    <div class="field">
+      <label for="ferramenta">Ferramenta de IA *</label>
+      <input id="ferramenta" name="ferramenta" value="{{ registro.get('ferramenta', '') }}" placeholder="Ex.: ChatGPT" required>
+    </div>
+    <div class="field">
+      <label for="finalidade">Finalidade *</label>
+      <select id="finalidade" name="finalidade" required>
+        <option value="">Selecione</option>
+        {% for finalidade in finalidades %}
+          <option value="{{ finalidade }}" {% if registro.get('finalidade') == finalidade %}selected{% endif %}>{{ finalidade }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field wide">
+      <label for="descricao">Como utilizei a IA *</label>
+      <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva qual foi a contribuição da IA para a atividade." required>{{ registro.get('descricao', '') }}</textarea>
+    </div>
+    <div class="field wide">
+      <label for="reflexao">Minha reflexão <span class="optional">(opcional)</span></label>
+      <textarea id="reflexao" name="reflexao" rows="3" placeholder="O que você aprendeu ou precisou revisar por conta própria?">{{ registro.get('reflexao', '') }}</textarea>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="button secondary" href="{{ url_for('listar') }}">Cancelar</a>
+    <button class="button primary" type="submit">Salvar registro</button>
+  </div>
+</form>
+{% endblock %}

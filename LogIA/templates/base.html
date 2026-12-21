@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LogIA{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="{{ url_for('listar') }}">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>LogIA</span>
+      </a>
+      <span class="topbar-note">Diário acadêmico de IA</span>
+    </div>
+  </header>
+  <main class="shell">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer">LogIA · Registros armazenados localmente.</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Meus registros | LogIA{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">MEU DIÁRIO</p>
+    <h1>Meus registros</h1>
+    <p class="muted">Organize como você usa IA nos estudos e reflita sobre seu aprendizado.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('cadastrar') }}">+ Novo registro</a>
+</section>
+
+{% if mensagem %}
+  <p class="notice success" role="status">{{ mensagem }}</p>
+{% endif %}
+
+<div class="section-heading">
+  <h2>Histórico de atividades</h2>
+  <span class="count">{{ registros|length }} {% if registros|length == 1 %}registro{% else %}registros{% endif %}</span>
+</div>
+
+{% if registros %}
+  <div class="records">
+    {% for registro in registros %}
+    <article class="record">
+      <div class="record-top">
+        <div>
+          <p class="record-meta">{{ registro["disciplina"] }} · {{ registro["data"][8:10] }}/{{ registro["data"][5:7] }}/{{ registro["data"][:4] }}</p>
+          <h3>{{ registro["atividade"] }}</h3>
+        </div>
+        <span class="tag">{{ registro["finalidade"] }}</span>
+      </div>
+      <p class="tool">Ferramenta: <strong>{{ registro["ferramenta"] }}</strong></p>
+      <div class="record-body">
+        <div>
+          <h4>Como utilizei a IA</h4>
+          <p>{{ registro["descricao"] }}</p>
+        </div>
+        {% if registro["reflexao"] %}
+        <div class="reflection">
+          <h4>Minha reflexão</h4>
+          <p>{{ registro["reflexao"] }}</p>
+        </div>
+        {% endif %}
+      </div>
+      <div class="record-actions">
+        <a class="button secondary" href="{{ url_for('editar', id=registro['id']) }}">Editar</a>
+        <form method="post" action="{{ url_for('excluir', id=registro['id']) }}"
+              onsubmit="return confirm('Deseja realmente excluir este registro?');">
+          <button class="button danger" type="submit">Excluir</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="empty">
+    <span class="empty-icon" aria-hidden="true">+</span>
+    <h3>Seu diário começa aqui</h3>
+    <p>Cadastre uma atividade acadêmica em que você utilizou IA.</p>
+    <a class="button primary" href="{{ url_for('cadastrar') }}">Criar primeiro registro</a>
+  </section>
+{% endif %}
+{% endblock %}
