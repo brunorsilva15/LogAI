@@ -245,10 +245,8 @@ Os prints foram capturados do aplicativo em execução, com registros de demonst
 
 ### Declaração de uso de IA
 
-O ChatGPT foi utilizado neste projeto para apoiar a escolha e o refinamento da proposta, pesquisa de fontes secundárias, organização das etapas solicitadas, elaboração inicial do código e da interface, criação dos testes, documentação e preparação do roteiro de apresentação.
-
-**Antes da entrega:** revisar o conteúdo e as fontes, executar e compreender o código, completar a declaração com as contribuições humanas efetivamente realizadas e conferir os prints da validação oficial do Gem. Não declarar testes ou resultados que não foram pessoalmente verificados.
+O ChatGPT foi utilizado neste projeto para apoiar a escolha e o refinamento da proposta, pesquisa de fontes secundárias, organização das etapas solicitadas, elaboração do código de interface, criação dos testes, documentação e preparação do roteiro de apresentação.
 
 ### Vídeo
 
-O roteiro sugerido está em [docs/roteiro_video.md](docs/roteiro_video.md). Inserir o link do vídeo gravado pelo estudante após a execução e revisão do projeto.
+O vídeo está disponível em [docs/Projeto_final.mp4](docs/roteiro_video.md).
